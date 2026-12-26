@@ -1,497 +1,269 @@
-
-
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Roche hs‑TnT – ESC 0/1h/2h + UDMI beta</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background-color: rgb(90, 120, 80, 0.2);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 100vh;
-    }
-
-    .container {
-      background: white;
-      margin-top: 3rem;
-      padding: 2rem 2.5rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      max-width: 480px;
-      width: 100%;
-    }
-
-    h1 {
-      font-size: 1.4rem;
-      margin-bottom: 0.6rem;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    p.subtitle {
-      font-size: 0.9rem;
-      color: #555;
-      text-align: center;
-      margin-top: 0;
-      margin-bottom: 1.4rem;
-    }
-
-    label {
-      display: block;
-      margin-top: 0.8rem;
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-
-    input[type="number"],
-    select {
-      margin-top: 0.3rem;
-      padding: 0.45rem 0.6rem;
-      width: 100%;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 1rem;
-      box-sizing: border-box;
-    }
-
-    .inline-row {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 0.8rem;
-    }
-
-    .inline-row > div {
-      flex: 1;
-    }
-
-    .checkbox-row {
-      margin-top: 0.8rem;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    button {
-      margin-top: 1.4rem;
-      width: 100%;
-      padding: 0.7rem;
-      background: lightgray;
-      color: black;
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: lightgray;
-    }
-
-    .result {
-      margin-top: 1.5rem;
-      padding: 1rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .ruleout { background:#e6ffed; border:1px solid #34a853; }
-    .rulein  { background:#ffebee; border:1px solid #d93025; }
-    .observe { background:#e3f2fd; border:1px solid #1a73e8; }
-
-    .udmi-note {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      background: #fff8e1;
-      border-left: 4px solid #f9a825;
-      font-size: 0.85rem;
-      color: #444;
-      border-radius: 4px;
-      display: none;
-    }
-
-    .section-title {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #444;
-    }
-    
-    
-  .info-box {
-    background: #f2f2f2;
-    padding: 12px;
-    border-radius: 6px;
-    margin-top: 20px;
-    font-size: 0.9rem;
-  }
-  
-.primary {
-  background: #eef3ef;          /* cool, clinical grey‑green */
-  border-left: 4px solid #6b8f71; /* muted medical green */
-  padding: 8px;
-  border-radius: 6px;
-  margin-top: 1rem;
-}
-
-.section-head {
-  margin-top: 1.2rem;
-  margin-bottom: 0.3rem;
-  font-size: 0.78rem;      /* small, subtle */
-  font-weight: 600;
-  color: #4a4f4b;          /* cool grey‑green, clinical */
-  text-transform: uppercase;
-  letter-spacing: 0.5px;   /* subtle spacing for a clean medical look */
-  border-bottom: 1px solid #d3d7d4; /* thin neutral divider */
-  padding-bottom: 2px;
-}
-
-/* ── Iskæmi toggle switch ── */
-.switch-row {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-top: 0.9rem;
-}
-.switch-label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #333;
-}
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-  flex-shrink: 0;
-}
-.switch input { opacity: 0; width: 0; height: 0; }
-.slider {
-  position: absolute;
-  cursor: pointer;
-  inset: 0;
-  background-color: #ccc;
-  border-radius: 24px;
-  transition: 0.3s;
-}
-.slider:before {
-  content: "";
-  position: absolute;
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background: white;
-  border-radius: 50%;
-  transition: 0.3s;
-}
-.switch input:checked + .slider { background-color: #6b8f71; }
-.switch input:checked + .slider:before { transform: translateX(20px); }
-
+<meta charset="UTF-8">
+<title>Roche hs‑TnT – ESC 0/1h/2h + UDMI beta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; background-color: rgb(90,120,80,0.2); margin: 0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+  .container { background: white; margin-top: 3rem; padding: 2rem 2.5rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 480px; width: 100%; box-sizing: border-box; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.6rem; text-align: center; font-weight: 600; }
+  p.subtitle { font-size: 0.9rem; color: #555; text-align: center; margin: 0 0 1.4rem; }
+  label { display: block; margin-top: 0.8rem; font-weight: 500; font-size: 0.95rem; }
+  input[type="text"], select { margin-top: 0.3rem; padding: 0.45rem 0.6rem; width: 100%; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+  .switch-row { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.9rem; font-size: 0.9rem; font-weight: 500; }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; margin: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; cursor: pointer; background: #ccc; border-radius: 24px; transition: 0.3s; }
+  .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+  .switch input:checked + .slider { background: #6b8f71; }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+  .switch input:focus-visible + .slider { outline: 2px solid #1a73e8; outline-offset: 2px; }
+  button { margin-top: 1.4rem; width: 100%; padding: 0.7rem; background: lightgray; color: black; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+  .modes { display: flex; gap: 0.5rem; }
+  .modes button { margin-top: 0; }
+  .modes button[aria-pressed="true"] { background: #6b8f71; color: white; }
+  .result { margin-top: 1.5rem; padding: 1rem; border-radius: 6px; font-size: 0.95rem; line-height: 1.45; white-space: pre-line; }
+  .ruleout { background:#e6ffed; border:1px solid #34a853; }
+  .rulein  { background:#ffebee; border:1px solid #d93025; }
+  .observe { background:#e3f2fd; border:1px solid #1a73e8; }
+  .error   { background:#fff8e1; border:1px solid #f9a825; }
+  .info-box { background: #f2f2f2; padding: 12px; border-radius: 6px; margin-top: 20px; font-size: 0.85rem; line-height: 1.45; }
+  .primary { background: #eef3ef; border-left: 4px solid #6b8f71; padding: 8px; border-radius: 6px; margin-top: 1rem; }
+  .section-head { margin: 1.2rem 0 0.3rem; font-size: 0.78rem; font-weight: 600; color: #4a4f4b; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #d3d7d4; padding-bottom: 2px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { .container { margin-top: 0; padding: 1.2rem 1rem; border-radius: 0; } button { min-height: 44px; } input[type="text"], select { min-height: 44px; } }
 </style>
-    
-  
-
-  <link rel="manifest" href="manifest.json">
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js');
-    }
-  </script>
+<link rel="manifest" href="manifest.json">
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('service-worker.js'); }
+</script>
 </head>
 <body>
-  <div class="container">
-    <h1>Roche hs‑TnT – ESC 0/1h/2h + UDMI (beta)</h1>
-    <p class="subtitle">
-      Biokemisk AKS (ACS guideline ESC 2023) og UDMI (2018,4th editon.) fremstilles sideordnet<br><br>
-      .-. .- ... -- ..- ... &#129339 .- .-.. -... .. -. .. ..- ... ... .-.
-    </p>
-    
- 
-<h2 class="section-head">ESC‑AKS</h2>
- <label class="primary">0 h hs‑TnT (ng/L) - Initiale lab. uanset tid for smertedebut 
-      <input type="number" id="t0" step="0.1">
-    </label>
+<div class="container">
+  <h1>Roche hs‑TnT – ESC 0/1h/2h + UDMI (beta)</h1>
+  <p class="subtitle">
+    ESC ACS 2023 (triage) og 5. UDMI 2026 (myokardieskade)<br><br>
+    .-. .- ... -- ..- ... &#129339; .- .-.. -... .. -. .. ..- ... ... .-.
+  </p>
 
-<label>1 h hs‑TnT (ng/L) eller
-  <input type="number" id="t1" step="0.1">
-</label>
+  <div class="modes">
+    <button type="button" id="modeTriage" aria-pressed="true">Triage</button>
+    <button type="button" id="modeUdmi" aria-pressed="false">UDMI</button>
+  </div>
 
-<label class="primary">2 h hs‑TnT (ng/L) 
-  <input type="number" id="t2" step="0.1">
-</label>
+  <label class="primary">Assay
+    <select id="gen">
+      <option value="">-- vælg --</option>
+      <option value="5">Gen 5</option>
+      <option value="6">Gen 6</option>
+    </select>
+  </label>
 
+  <label class="primary">0 h hs‑TnT (ng/L) – initiale lab, uanset tid for smertedebut
+    <input type="text" inputmode="decimal" id="t0">
+  </label>
+  <label>1 h hs‑TnT (ng/L)
+    <input type="text" inputmode="decimal" id="t1">
+  </label>
+  <label class="primary">2 h hs‑TnT (ng/L)
+    <input type="text" inputmode="decimal" id="t2">
+  </label>
 
+  <div id="triageFields">
+    <div class="switch-row">
+      <label class="switch">
+        <input type="checkbox" id="onset" aria-label="Smertedebut over 3 timer før 0 h prøven">
+        <span class="slider"></span>
+      </label>
+      <span>Smertedebut &gt;3 timer før 0 h prøven</span>
+    </div>
+  </div>
 
-    <label>3 h hs‑TnT (ng/L) - Obs.zone/hvis uafklaret
-      <input type="number" id="t3" step="0.1">
-    </label>
-    
-    <h2 class="section-head">UDMI</h2>
-
-<label class="primary">Køn (for UDMI 99th percentile)
+  <div id="udmiFields" hidden>
+    <h2 class="section-head">UDMI – 99-percentil</h2>
+    <label class="primary">Køn
       <select id="sex">
         <option value="">-- vælg --</option>
         <option value="female">Kvinde</option>
         <option value="male">Mand</option>
       </select>
     </label>
-    
-    <label>99th percentile – Mand (ng/L)
-  <input type="number" id="p99_male" step="0.1" value="20">
-</label>
+    <label>99-percentil – Mand (ng/L)
+      <input type="text" inputmode="decimal" id="p99_male">
+    </label>
+    <label>99-percentil – Kvinde (ng/L)
+      <input type="text" inputmode="decimal" id="p99_female">
+    </label>
+  </div>
 
-<label>99th percentile – Kvinde (ng/L)
-  <input type="number" id="p99_female" step="0.1" value="11">
-</label>
+  <button type="button" id="run">Beregn</button>
 
+  <div id="result" class="result" hidden></div>
+  <button type="button" id="copy" hidden>Kopiér tekst</button>
 
-
-    <div class="switch-row">
-      <label class="switch">
-        <input type="checkbox" id="ischemia" checked>
-        <span class="slider"></span>
-      </label>
-      <span class="switch-label">Iskæmi til stede (klinisk/EKG/symptomer)</span>
-    </div>
-
-    <button onclick="runAlgo()">Kør ESC + UDMI</button>
-
-<div id="result" class="result observe" style="display:none;"></div>
-
-<div class="info-box">
-  <strong>Modellens ophav & referencer</strong><br>
-  <em>ESC ACS guidelines for rule in/out. Observationszonen-
-     3h-TNT, er med mindre evidens, obs.zonen eliminieres ved anvendelse af algoritmen: Open Heart 0/3‑h Validation
-Nestelberger T, Boeddinghaus J, Badertscher P, et al. Diagnostic performance of
- the ESC 0/3‑hour algorithm in patients with suspected myocardial infarction. Open Heart. 2025;12:e003215. UDMI ud fra kønsspec. percantiler 20 og 11 Lokal-Roche5gen-TNT. Iskæmi vurderes klinisk via switch. </em>
+  <div class="info-box" id="infoTriage">
+    <strong>Triage</strong><br>
+    ESC 0/1h og 0/2h. Gælder ved mistanke om NSTE-AKS, ikke ved STEMI. Delta er absolut (stigning eller fald). Rule-in vurderes før rule-out.<br>
+    Gen 6 cut-offs: APACE, JACC 2026.
+  </div>
+  <div class="info-box" id="infoUdmi" hidden>
+    <strong>5. UDMI (2026)</strong><br>
+    <em>Akut myokardieskade:</em> stigning og/eller fald med mindst én værdi over kønsspecifik 99-percentil.<br>
+    <em>Kronisk myokardieskade:</em> mindst to værdier over 99-percentilen i stabil fase, bekræftet af en tilstand der forklarer det.<br>
+    <em>20 %:</em> tommelfingerregel for relevant ændring ved forhøjet udgangsværdi. Ikke en grænse i 5. UDMI's kriteriebokse.<br>
+    <em>MI</em> kræver desuden iskæmi (symptomer/EKG) og bekræftes med billeddiagnostik.
+  </div>
 </div>
-</div> <!-- this closes your main container -->
-
 
 <script>
-  function num(v) {
-    const x = parseFloat(v);
-    return isNaN(x) ? null : x;
-  }
+const CFG = {
+  "5": { url: { male: 19, female: 10 }, t0_out: 5, t0_in: 52,
+         a1: { out_t0: 12, out_d: 3, in_d: 5 },  a2: { out_t0: 14, out_d: 4, in_d: 10 } },
+  "6": { url: { male: 32, female: 18 }, t0_out: 8, t0_in: 112,
+         a1: { out_t0: 18, out_d: 2, in_d: 10 }, a2: { out_t0: 18, out_d: 4, in_d: 15 } }
+};
+// Edited limits are kept per generation until the page is reloaded
+const limits = {};
+for (const g in CFG) limits[g] = { male: String(CFG[g].url.male), female: String(CFG[g].url.female) };
 
-  function runAlgo() {
-    const t0 = num(document.getElementById('t0').value);
-    const t1 = num(document.getElementById('t1').value);
-    const t2 = num(document.getElementById('t2').value);
-    const t3 = num(document.getElementById('t3').value);
-    const sex = document.getElementById('sex').value;
-    const ischemiaPresent = document.getElementById('ischemia').checked;
+let mode = "triage";
+const $ = id => document.getElementById(id);
 
-    const out = document.getElementById('result');
-    out.style.display = 'block';
-    out.className = 'result observe';
-
-    let lines = [];
-
-    if (t0 == null) {
-      out.textContent = 'Angiv mindst en 0 h hs‑TnT værdi.';
-      return;
-    }
-
-    function t0Category(v) {
-      if (v < 5)  return 'meget lav (<5 ng/L)';
-      if (v < 14) return 'lav (5–14 ng/L)';
-      if (v < 52) return 'moderat forhøjet (14–51 ng/L)';
-      return 'høj (≥52 ng/L)';
-    }
-
-    lines.push('0 h værdi: ' + t0.toFixed(1) + ' ng/L (' + t0Category(t0) + ').');
-
-    let ruleOut = false;
-    let ruleIn = false;
-
-    // ESC single-sample rule-out
-    if (t0 < 5 && t1 == null && t2 == null && t3 == null) {
-      ruleOut = true;
-      lines.push('ESC rule‑out: 0 h <5 ng/L (single‑sample, hvis symptomdebut >3 timer).');
-    }
-
-    // ESC rule-in at baseline
-    if (t0 >= 52) {
-      ruleIn = true;
-      ruleOut = false;   // FIX #1
-      lines.push('ESC rule‑in: 0 h ≥52 ng/L.');
-    }
-
-    // 0/1h pathway
-    if (t1 != null) {
-      const d01 = t1 - t0;
-      lines.push('1 h værdi: ' + t1.toFixed(1) + ' ng/L (Δ0–1 h = ' + d01.toFixed(1) + ' ng/L).');
-
-      if (t0 < 14 && d01 < 3) {
-        ruleOut = true;
-        lines.push('ESC rule‑out 0/1‑h: 0 h <14 ng/L og Δ0–1 h <3 ng/L.');
-      }
-
-      if (t1 >= 52 || d01 >= 5) {
-        ruleIn = true;
-        ruleOut = false;   // FIX #2
-        lines.push('ESC rule‑in 0/1‑h: 1 h ≥52 ng/L eller Δ0–1 h ≥5 ng/L.');
-      }
-    }
-
-    // 0/2h pathway
-    if (t2 != null) {
-      const d02 = t2 - t0;
-      lines.push('2 h værdi: ' + t2.toFixed(1) + ' ng/L (Δ0–2 h = ' + d02.toFixed(1) + ' ng/L).');
-
-      if (t0 < 14 && d02 < 4) {
-        ruleOut = true;
-        lines.push('ESC rule‑out 0/2‑h: 0 h <14 ng/L og Δ0–2 h <4 ng/L.');
-      }
-
-      if (t2 >= 52 || d02 >= 10) {
-        ruleIn = true;
-        ruleOut = false;   // FIX #3
-        lines.push('ESC rule‑in 0/2‑h: 2 h ≥52 ng/L eller Δ0–2 h ≥10 ng/L.');
-      }
-    }
-
-    // 3h fallback
-// ⭐ ESC 0/3‑h modified criteria ( Open Heart)
-if (t3 != null) {
-  const d03 = t3 - t0;
-  lines.push('3 h værdi: ' + t3.toFixed(1) + ' ng/L (Δ0–3 h = ' + d03.toFixed(1) + ' ng/L).');
-
-  // RULE‑IN
-  if ((t0 <= 14 && d03 > 7) || (t0 > 14 && (d03 / t0) * 100 > 20)) {
-    ruleIn = true;
-    ruleOut = false;
-    lines.push('ESC 0/3‑h RULE‑IN: 0 h ≤14 & Δ>7 ng/L ELLER 0 h >14 & Δ>20%.');
-  }
-
-  // RULE‑OUT
-  else if ((t0 <= 14 && d03 <= 7) || (t0 > 14 && (d03 / t0) * 100 <= 20)) {
-    ruleOut = true;
-    lines.push('ESC 0/3‑h RULE‑OUT: 0 h ≤14 & Δ≤7 ng/L ELLER 0 h >14 & Δ≤20%.');
-  }
-
-  // Otherwise → OBSERVE (default)
+function clearResult() {
+  $("result").hidden = true;
+  $("result").textContent = "";
+  $("copy").hidden = true;
+  $("copy").textContent = "Kopiér tekst";
+  note = "";
 }
 
-    // Final ESC classification
-    let escClass = '';
-    if (ruleIn) {
-      out.className = 'result rulein';
-      escClass = 'RULE‑IN (invasiv strategi)';
-    } else if (ruleOut) {
-      out.className = 'result ruleout';
-      escClass = 'RULE‑OUT';
-    } else {
-      out.className = 'result observe';
-      escClass = 'OBSERVE';
-    }
+function show(cls, lines, journal) {
+  $("result").className = "result " + cls;
+  $("result").textContent = lines.join("\n");
+  $("result").hidden = false;
+  note = journal || "";
+  $("copy").hidden = !note;
+}
+let note = "";
 
-    lines.push('<strong>ESC biokemisk klassifikation: ' + escClass + '.</strong>');
-    if (ruleIn && !ischemiaPresent) {
-      lines.push('<em>&#9888;&#65039; ESC rule&#8209;in foruds&#230;tter isk&#230;misk kontekst &#8211; overvej alternativ &#230;tiologi (myokardit, PE, sepsis m.fl.)</em>');
-    }
-    
-    
+// Returns null if empty, NaN if invalid. Accepts 12,5 and 12.5
+function parse(id) {
+  const s = $(id).value.trim();
+  if (s === "") return null;
+  return /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(",", ".")) : NaN;
+}
 
- // --------- UDMI ---------
-const values = [t0, t1, t2, t3].filter(v => v != null);
+const round1 = n => Math.round(n * 10) / 10;
+const signed = n => (n > 0 ? "+" : "") + n.toFixed(1);
 
-if (!sex) {
-  lines.push('<strong>UDMI:</strong> Ikke beregnet – køn ikke angivet.');
-} else if (values.length === 0) {
-  lines.push('<strong>UDMI:</strong> Ikke beregnet – ingen troponinværdier.');
-} else {
+function run() {
+  clearResult();
+  const gen = $("gen").value;
+  if (!gen) return show("error", ["Vælg assay (Gen 5 eller Gen 6)."]);
+  const t0 = parse("t0"), t1 = parse("t1"), t2 = parse("t2");
+  if ([t0, t1, t2].some(Number.isNaN)) return show("error", ["Ugyldigt input: troponin skal være et tal ≥0."]);
+  if (t0 === null) return show("error", ["Angiv 0 h hs‑TnT."]);
+  if (mode === "triage") triage(gen, t0, t1, t2); else udmi(gen, t0, t1, t2);
+}
 
-  const maxVal = Math.max(...values);
-  const minVal = Math.min(...values);
+function triage(gen, t0, t1, t2) {
+  if (t1 !== null && t2 !== null) return show("error", ["Triage: udfyld enten 1 h eller 2 h, ikke begge."]);
+  const c = CFG[gen];
+  const hours = t1 !== null ? 1 : t2 !== null ? 2 : null;
+  const tn = t1 !== null ? t1 : t2;
+  const a = hours === 2 ? c.a2 : c.a1;
+  const d = hours ? round1(tn - t0) : null;
+  const early = $("onset").checked;
 
-  // Read user-defined 99th percentiles
-  let p99_male = num(document.getElementById('p99_male').value);
-  let p99_female = num(document.getElementById('p99_female').value);
-
-  // Fallback defaults
-  if (p99_male == null) p99_male = 20;
-  if (p99_female == null) p99_female = 11;
-
-  const pct99 = (sex === 'male') ? p99_male : p99_female;
-  const above99 = maxVal >= pct99;
-
-  let absDelta = 0;
-  let relDelta = 0;
-  let dynamicChange = false;
-
-  if (values.length >= 2) {
-
-    absDelta = maxVal - minVal;
-    relDelta = (minVal > 0) ? (absDelta / minVal) * 100 : 0;
-
-    // ⭐ HARD NOISE FLOOR — ALWAYS REQUIRE ≥5 ng/L
-    if (absDelta < 5) {
-      dynamicChange = false;
-      lines.push(
-        'UDMI Δ: ' + absDelta.toFixed(1) + ' ng/L (' +
-        relDelta.toFixed(1) + '%). <strong>Δ <5 ng/L → Ikke sign. (under biologisk og analytisk variation).</strong>'
-      );
-    }
-
-    // ⭐ If Δ ≥5 ng/L, now apply UDMI logic
-    else {
-
-      // Case A: Below 99th percentile → absolute delta only
-      if (!above99) {
-        dynamicChange = true;
-        lines.push(
-          'UDMI Δ: ' + absDelta.toFixed(1) + ' ng/L (' +
-          relDelta.toFixed(1) + '%). <strong>Signifikant ændring (Δ ≥5 ng/L).</strong>'
-        );
-      }
-
-      // Case B: Above 99th percentile → require BOTH 5 ng/L AND 20%
-      else {
-        dynamicChange = relDelta >= 20;
-        lines.push(
-          'UDMI Δ: ' + absDelta.toFixed(1) + ' ng/L (' +
-          relDelta.toFixed(1) + '%). Signifikant over 99‑percentil = Δ ≥5 ng/L & ≥20% ændring.'
-        );
-      }
-    }
-
-  } else {
-    lines.push('UDMI Δ: Kun én værdi – kan ikke vurdere stigning/fald.');
+  let cls = "observe", res = "OBSERVE";
+  if (t0 >= c.t0_in) {
+    cls = "rulein"; res = `RULE-IN (0 h ≥${c.t0_in} ng/L)`;
+  } else if (hours && Math.abs(d) >= a.in_d) {
+    cls = "rulein"; res = `RULE-IN (|Δ0–${hours} h| ≥${a.in_d} ng/L)`;
+  } else if (early && t0 < c.t0_out) {
+    cls = "ruleout"; res = `RULE-OUT (0 h <${c.t0_out} ng/L, debut >3 t)`;
+  } else if (hours && t0 < a.out_t0 && Math.abs(d) < a.out_d) {
+    cls = "ruleout"; res = `RULE-OUT (0 h <${a.out_t0} og |Δ0–${hours} h| <${a.out_d} ng/L)`;
+  } else if (!hours) {
+    res = "AFVENTER 1 h eller 2 h prøve";
   }
 
-  // ⭐ FINAL UDMI CLASSIFICATION
-  if (!above99) {
-    lines.push('<strong>UDMI:</strong> Ingen myokardieskade (alle værdier under ' + pct99 + ' ng/L).');
-  } else if (above99 && dynamicChange && ischemiaPresent) {
-    lines.push('<strong>UDMI:</strong> NSTEMI (stigning/fald + over 99‑percentil + iskæmi).');
-  } else if (above99 && dynamicChange && !ischemiaPresent) {
-    lines.push('<strong>UDMI:</strong> Akut myokardieskade (stigning/fald, ingen iskæmi).');
-  } else {
-    lines.push('<strong>UDMI:</strong> Kronisk myokardieskade (over 99‑percentil, ingen signifikant stigning/fald).');
+  const values = `0 h ${t0} ng/L` + (hours ? `, ${hours} h ${tn} ng/L (Δ ${signed(d)} ng/L)` : "");
+  show(cls, [values, "", "ESC: " + res], `hs-TnT Gen ${gen}: ${values}. ESC triage: ${res}.`);
+}
+
+function udmi(gen, t0, t1, t2) {
+  const sex = $("sex").value;
+  if (!sex) return show("error", ["Vælg køn."]);
+  const url = parse("p99_" + sex);
+  if (url === null || !(url > 0)) return show("error", ["99-percentilen mangler eller er ugyldig."]);
+
+  const samples = [["0 h", t0], ["1 h", t1], ["2 h", t2]].filter(s => s[1] !== null);
+  const changed = url !== CFG[gen].url[sex];
+  const who = sex === "male" ? "mand" : "kvinde";
+  const limit = `99-percentil (${who}): ${url} ng/L` + (changed ? " (ændret fra standard)" : "");
+  const above = samples.filter(s => s[1] > url);
+  const lines = [limit, samples.map(s => `${s[0]}: ${s[1]} ng/L${s[1] > url ? " ↑" : ""}`).join(", ")];
+
+  const deltas = samples.slice(1).map(([label, v]) => {
+    const d = round1(v - t0);
+    if (t0 === 0) return `Δ0–${label}: ${signed(d)} ng/L (% kan ikke beregnes)`;
+    const pct = (v - t0) / t0 * 100;
+    return `Δ0–${label}: ${signed(d)} ng/L (${signed(pct)} %, ${Math.abs(pct) >= 20 ? "≥20 %" : "<20 %"})`;
+  });
+  lines.push(...(deltas.length ? deltas : ["Kun én værdi: stigning/fald kan ikke vurderes."]));
+
+  let res;
+  if (!above.length) res = "Ingen målt værdi over 99-percentilen.";
+  else res = "Mindst én værdi over 99-percentilen. Akut vs. kronisk myokardieskade vurderes klinisk.";
+  lines.push("", res);
+
+  show(above.length ? "rulein" : "observe", lines,
+       `hs-TnT Gen ${gen}: ${samples.map(s => `${s[0]} ${s[1]} ng/L`).join(", ")}. ${limit}. ` +
+       (deltas.length ? deltas.join("; ") + ". " : "") + res);
+}
+
+function setMode(m) {
+  mode = m;
+  const t = m === "triage";
+  $("modeTriage").setAttribute("aria-pressed", String(t));
+  $("modeUdmi").setAttribute("aria-pressed", String(!t));
+  $("triageFields").hidden = !t;
+  $("infoTriage").hidden = !t;
+  $("udmiFields").hidden = t;
+  $("infoUdmi").hidden = t;
+  clearResult();
+}
+
+function loadLimits() {
+  const g = $("gen").value;
+  for (const s of ["male", "female"]) {
+    $("p99_" + s).value = g ? limits[g][s] : "";
+    $("p99_" + s).disabled = !g;
   }
 }
 
-
-    out.innerHTML = lines.join('<br>');
-  }
+$("modeTriage").addEventListener("click", () => setMode("triage"));
+$("modeUdmi").addEventListener("click", () => setMode("udmi"));
+$("gen").addEventListener("change", () => { loadLimits(); clearResult(); });
+for (const s of ["male", "female"]) {
+  $("p99_" + s).addEventListener("input", () => { limits[$("gen").value][s] = $("p99_" + s).value; });
+}
+// Any change to any input removes the old answer
+document.querySelectorAll("input, select").forEach(el => {
+  el.addEventListener("input", clearResult);
+  el.addEventListener("change", clearResult);
+  el.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+});
+$("run").addEventListener("click", run);
+$("copy").addEventListener("click", () => {
+  const failed = () => { $("copy").textContent = "Kopiering fejlede – markér teksten manuelt"; };
+  if (!navigator.clipboard) return failed();
+  navigator.clipboard.writeText(note).then(() => { $("copy").textContent = "Kopieret"; }, failed);
+});
+loadLimits();
+clearResult();
 </script>
-
 </body>
 </html>
